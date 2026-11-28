@@ -5,8 +5,8 @@ that asks AI search engines a question from a chosen country and reports
 whether the answer mentions or cites your brand. It uses
 [cloro](https://cloro.dev)'s hosted MCP server.
 
-`/seo-cloro` sends one prompt to ChatGPT, Google AI Mode, Gemini or Bing AI
-Mode, or runs a Google or Bing search with its AI Overview. It returns the
+`/seo-cloro` sends one prompt to ChatGPT, Google AI Mode, Gemini, Bing AI Mode
+or Meta AI, or runs a Google or Bing search with its AI Overview. It returns the
 answer text and the sources the answer cites.
 
 ## Who maintains it
@@ -27,14 +27,15 @@ plans are on [cloro.dev/pricing](https://cloro.dev/pricing).
 | Gemini | 6 |
 | Google AI Mode | 6 |
 | Bing AI Mode | 6 |
+| Meta AI | 6 |
 | Google Search | 5 |
 | Google Search with AI Overview | 7 |
 | Bing Search | 5, or 7 with AI Overview |
 | Country and state lists | 0 |
 
 These include cloro's 2-credit surcharge for a synchronous request. A US state
-adds 2 credits on ChatGPT, Gemini and Bing AI Mode. One `/seo-cloro visibility`
-run asks all five engines once: 32 credits. The skill shows the planned calls
+adds 2 credits on ChatGPT, Gemini, Bing AI Mode and Meta AI. One
+`/seo-cloro visibility` run asks all six engines once: 38 credits. The skill shows the planned calls
 and the credit total, and waits for you to confirm, before any request that
 needs more than 3 calls.
 
@@ -81,8 +82,8 @@ connected.
 
 | Command | What it does |
 |---|---|
-| `/seo-cloro visibility <prompt> <brand-or-domain> [--country XX]` | Asks the prompt on ChatGPT, Google AI Mode, Gemini, Bing AI Mode and Google AI Overview, and reports where the brand is mentioned or cited |
-| `/seo-cloro ask <engine> <prompt> [--country XX]` | Asks one engine: `chatgpt`, `aimode`, `gemini` or `bing` |
+| `/seo-cloro visibility <prompt> <brand-or-domain> [--country XX]` | Asks the prompt on ChatGPT, Google AI Mode, Gemini, Bing AI Mode, Meta AI and Google AI Overview, and reports where the brand is mentioned or cited |
+| `/seo-cloro ask <engine> <prompt> [--country XX]` | Asks one engine: `chatgpt`, `aimode`, `gemini`, `bing` or `meta-ai` |
 | `/seo-cloro serp <query> [--country XX] [--aio] [--engine bing]` | Google organic results; `--aio` also extracts the AI Overview. `--engine bing` uses Bing Search (all countries except CN, KR and RU) |
 
 The default country is `US`. Claude also uses the skill on its own when you
