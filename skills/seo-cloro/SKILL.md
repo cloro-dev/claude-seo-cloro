@@ -1,8 +1,8 @@
 ---
 name: seo-cloro
-description: cloro AI answer and SERP scraper (community integration for Claude SEO). Sends a prompt to ChatGPT, Google AI Mode, Gemini or Bing AI Mode, or runs a Google or Bing search with its AI Overview, from a chosen country, and returns the answer text and the sources it cites. Use when the user asks whether an AI engine mentions or cites a brand, domain, or page for a prompt, or wants a live geo-targeted Google or Bing SERP. Triggers on "cloro", "does ChatGPT recommend", "AI answer for", "cited in AI Overview", "AI Mode answer".
+description: cloro AI answer and SERP scraper (community integration for Claude SEO). Sends a prompt to ChatGPT, Google AI Mode, Gemini, Bing AI Mode or Meta AI, or runs a Google or Bing search with its AI Overview, from a chosen country, and returns the answer text and the sources it cites. Use when the user asks whether an AI engine mentions or cites a brand, domain, or page for a prompt, or wants a live geo-targeted Google or Bing SERP. Triggers on "cloro", "does ChatGPT recommend", "AI answer for", "cited in AI Overview", "AI Mode answer".
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   original_author: "cloro (vendor, maintains this integration)"
 compatibility: "Requires the cloro hosted MCP server and a cloro API key (run install.sh or install.ps1 from https://github.com/cloro-dev/claude-seo-cloro)."
 ---
@@ -32,8 +32,8 @@ user the integration is not installed and give the install steps above.
 
 | Command | Action |
 |---|---|
-| `/seo-cloro visibility <prompt> <brand-or-domain> [--country XX]` | Run one prompt on ChatGPT, Google AI Mode, Gemini, Bing AI Mode and Google AI Overview. Report where the brand is mentioned or cited. |
-| `/seo-cloro ask <engine> <prompt> [--country XX]` | Run one prompt on one engine: `chatgpt`, `aimode`, `gemini` or `bing`. |
+| `/seo-cloro visibility <prompt> <brand-or-domain> [--country XX]` | Run one prompt on ChatGPT, Google AI Mode, Gemini, Bing AI Mode, Meta AI and Google AI Overview. Report where the brand is mentioned or cited. |
+| `/seo-cloro ask <engine> <prompt> [--country XX]` | Run one prompt on one engine: `chatgpt`, `aimode`, `gemini`, `bing` or `meta-ai`. |
 | `/seo-cloro serp <query> [--country XX] [--aio] [--engine bing]` | Google organic results; `--aio` also extracts the AI Overview. `--engine bing` uses Bing Search instead of Google: organic results, ads and, with `--aio`, the AI Overview. |
 
 Default country is `US`. For other countries, use the ISO 3166-1 alpha-2 code.
@@ -52,13 +52,14 @@ sync request: the cost below includes the 2-credit sync surcharge.
 | Gemini | `scrape_gemini` | 6 |
 | Google AI Mode | `scrape_google_ai_mode` | 6 |
 | Bing AI Mode | `scrape_bing_aimode` | 6 |
+| Meta AI | `scrape_meta_ai` | 6 |
 | Google Search | `scrape_google` | 5 |
 | Google Search with AI Overview | `scrape_google` with `include.aioverview: true` | 7 |
 | Bing Search | `scrape_bing` | 5, or 7 with AI Overview (`include.aioverview: true`) |
 | Google redirect link | `resolve_google_redirect` | 1 (no surcharge) |
 | Country and state lists | `list_countries`, `list_states` | 0 |
 
-Add-ons cost more: a US `state` adds 2 on ChatGPT, Gemini and Bing AI Mode; each
+Add-ons cost more: a US `state` adds 2 on ChatGPT, Gemini, Bing AI Mode and Meta AI; each
 Google page after the first adds 2; on ChatGPT, `include.rawResponse`,
 `searchQueries`, `ads`, or `shopping` add 2 once. Leave `include` unset unless
 the user asks for those fields.
@@ -71,7 +72,12 @@ returns the organic results and the ads, and `include.aioverview: true` adds the
 AI Overview. The ads cost no extra credits. `pages` (1 to 10)
 adds 2 credits for each page after the first.
 
-One `visibility` run costs 32 credits (7 + 6 + 6 + 6 + 7).
+Meta AI accepts all countries except CN and RU. Logged out, Meta AI ends
+some prompts without an answer, for example some "best X" product prompts.
+That call fails and costs nothing. Do not retry the same prompt. In a
+`visibility` run, report Meta AI as "no answer".
+
+One `visibility` run costs 38 credits (7 + 6 + 6 + 6 + 6 + 7).
 
 ## Cost guardrails
 
