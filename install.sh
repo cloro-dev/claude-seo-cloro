@@ -25,7 +25,7 @@ main() {
     SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" >/dev/null 2>&1 && pwd)"
 
     echo "Get a key at https://dashboard.cloro.dev/api-keys"
-    echo "The Free plan includes 500 credits a month."
+    echo "The Free plan includes up to 3,000 credits a month."
     read -rsp "cloro API key: " CLORO_KEY
     echo
     if [ -z "${CLORO_KEY}" ]; then

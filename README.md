@@ -18,7 +18,7 @@ ship or support it. Report problems in
 
 ## Cost
 
-Each call uses cloro credits. The Free plan includes 500 credits a month. Paid
+Each call uses cloro credits. The Free plan includes up to 3,000 credits a month. Paid
 plans are on [cloro.dev/pricing](https://cloro.dev/pricing).
 
 | Engine | Credits per call |
