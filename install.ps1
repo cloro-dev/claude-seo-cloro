@@ -14,7 +14,7 @@ $SkillDir = Join-Path $HOME ".claude/skills"
 $McpConfigJson = Join-Path $HOME ".claude.json"
 
 Write-Host "Get a key at https://dashboard.cloro.dev/api-keys"
-Write-Host "The Free plan includes 500 credits a month."
+Write-Host "The Free plan includes up to 3,000 credits a month."
 $Key = Read-Host "cloro API key" -AsSecureString
 $Plain = [System.Net.NetworkCredential]::new("", $Key).Password
 if (-not $Plain) { throw "No key provided." }

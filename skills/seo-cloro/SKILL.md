@@ -22,7 +22,7 @@ costs cloro credits.
 - Run `install.sh` (Linux and macOS) or `install.ps1` (Windows) from
   https://github.com/cloro-dev/claude-seo-cloro.
 - A cloro API key from https://dashboard.cloro.dev/api-keys. The Free plan
-  includes 500 credits a month.
+  includes up to 3,000 credits a month.
 
 Before the first call, check that the `cloro` MCP tools (for example
 `scrape_chatgpt`) are available in this session. If they are not, tell the
