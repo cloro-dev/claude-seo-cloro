@@ -3,7 +3,7 @@
 A community integration for [Claude SEO](https://github.com/AgriciDaniel/claude-seo)
 that asks AI search engines a question from a chosen country and reports
 whether the answer mentions or cites your brand. It uses
-[cloro](https://cloro.dev)'s hosted MCP server.
+[cloro](https://cloro.com)'s hosted MCP server.
 
 `/seo-cloro` sends one prompt to ChatGPT, Google AI Mode, Gemini, Bing AI Mode
 or Meta AI, or runs a Google or Bing search with its AI Overview. It returns the
@@ -19,7 +19,7 @@ ship or support it. Report problems in
 ## Cost
 
 Each call uses cloro credits. The Free plan includes up to 3,000 credits a month. Paid
-plans are on [cloro.dev/pricing](https://cloro.dev/pricing).
+plans are on [cloro.com/pricing](https://cloro.com/pricing).
 
 | Engine | Credits per call |
 |---|---|
@@ -43,7 +43,7 @@ needs more than 3 calls.
 
 - Claude Code
 - Python 3
-- A cloro API key from [dashboard.cloro.dev/api-keys](https://dashboard.cloro.dev/api-keys)
+- A cloro API key from [dashboard.cloro.com/api-keys](https://dashboard.cloro.com/api-keys)
 - Optional: [Claude SEO](https://github.com/AgriciDaniel/claude-seo). The skill
   also works without it.
 

@@ -21,7 +21,7 @@ costs cloro credits.
 
 - Run `install.sh` (Linux and macOS) or `install.ps1` (Windows) from
   https://github.com/cloro-dev/claude-seo-cloro.
-- A cloro API key from https://dashboard.cloro.dev/api-keys. The Free plan
+- A cloro API key from https://dashboard.cloro.com/api-keys. The Free plan
   includes up to 3,000 credits a month.
 
 Before the first call, check that the `cloro` MCP tools (for example
@@ -88,7 +88,7 @@ One `visibility` run costs 38 credits (7 + 6 + 6 + 6 + 6 + 7).
   at the end of the answer.
 - Do not loop tool calls over a list of prompts. For more than 10 prompts, or
   for a schedule, tell the user to use cloro's async API, which has no sync
-  surcharge: https://cloro.dev/docs/guides/making-requests/async
+  surcharge: https://cloro.com/docs/guides/making-requests/async
 - If a call returns an error about credits or the key, stop and show the
   message. Do not retry with other engines.
 
