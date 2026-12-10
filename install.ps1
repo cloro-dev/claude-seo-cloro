@@ -13,7 +13,7 @@ $SkillDir = Join-Path $HOME ".claude/skills"
 # there, so entries written to settings.json silently never load.
 $McpConfigJson = Join-Path $HOME ".claude.json"
 
-Write-Host "Get a key at https://dashboard.cloro.dev/api-keys"
+Write-Host "Get a key at https://dashboard.cloro.com/api-keys"
 Write-Host "The Free plan includes up to 3,000 credits a month."
 $Key = Read-Host "cloro API key" -AsSecureString
 $Plain = [System.Net.NetworkCredential]::new("", $Key).Password

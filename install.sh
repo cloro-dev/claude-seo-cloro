@@ -6,7 +6,7 @@
 # into ~/.claude/skills/. No local package is installed. Claude SEO's own
 # files are not changed.
 #
-# Prereq: a cloro API key from https://dashboard.cloro.dev/api-keys
+# Prereq: a cloro API key from https://dashboard.cloro.com/api-keys
 set -euo pipefail
 
 main() {
@@ -24,7 +24,7 @@ main() {
 
     SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" >/dev/null 2>&1 && pwd)"
 
-    echo "Get a key at https://dashboard.cloro.dev/api-keys"
+    echo "Get a key at https://dashboard.cloro.com/api-keys"
     echo "The Free plan includes up to 3,000 credits a month."
     read -rsp "cloro API key: " CLORO_KEY
     echo
