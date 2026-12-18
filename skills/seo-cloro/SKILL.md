@@ -44,7 +44,7 @@ engine supports a country, and `list_states` (free) for US state targeting.
 
 Use only these tools. If the user asks for an engine that is not in this
 table, say that this integration does not cover it. Every scrape call is a
-sync request. A sync request costs the same as an async task.
+sync request.
 
 | Engine | Tool | Credits per call |
 |---|---|---|

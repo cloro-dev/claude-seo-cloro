@@ -33,7 +33,7 @@ plans are on [cloro.com/pricing](https://cloro.com/pricing).
 | Bing Search | 3, or 5 with AI Overview |
 | Country and state lists | 0 |
 
-A synchronous request costs the same as an async task. A US state
+A US state
 adds 2 credits on ChatGPT, Gemini, Bing AI Mode and Meta AI. One
 `/seo-cloro visibility` run asks all six engines once: 26 credits. The skill shows the planned calls
 and the credit total, and waits for you to confirm, before any request that
