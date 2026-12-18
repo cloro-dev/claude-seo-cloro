@@ -44,19 +44,19 @@ engine supports a country, and `list_states` (free) for US state targeting.
 
 Use only these tools. If the user asks for an engine that is not in this
 table, say that this integration does not cover it. Every scrape call is a
-sync request: the cost below includes the 2-credit sync surcharge.
+sync request. A sync request costs the same as an async task.
 
 | Engine | Tool | Credits per call |
 |---|---|---|
-| ChatGPT | `scrape_chatgpt` | 7 |
-| Gemini | `scrape_gemini` | 6 |
-| Google AI Mode | `scrape_google_ai_mode` | 6 |
-| Bing AI Mode | `scrape_bing_aimode` | 6 |
-| Meta AI | `scrape_meta_ai` | 6 |
-| Google Search | `scrape_google` | 5 |
-| Google Search with AI Overview | `scrape_google` with `include.aioverview: true` | 7 |
-| Bing Search | `scrape_bing` | 5, or 7 with AI Overview (`include.aioverview: true`) |
-| Google redirect link | `resolve_google_redirect` | 1 (no surcharge) |
+| ChatGPT | `scrape_chatgpt` | 5 |
+| Gemini | `scrape_gemini` | 4 |
+| Google AI Mode | `scrape_google_ai_mode` | 4 |
+| Bing AI Mode | `scrape_bing_aimode` | 4 |
+| Meta AI | `scrape_meta_ai` | 4 |
+| Google Search | `scrape_google` | 3 |
+| Google Search with AI Overview | `scrape_google` with `include.aioverview: true` | 5 |
+| Bing Search | `scrape_bing` | 3, or 5 with AI Overview (`include.aioverview: true`) |
+| Google redirect link | `resolve_google_redirect` | 0.1 |
 | Country and state lists | `list_countries`, `list_states` | 0 |
 
 Add-ons cost more: a US `state` adds 2 on ChatGPT, Gemini, Bing AI Mode and Meta AI; each
@@ -77,7 +77,7 @@ some prompts without an answer, for example some "best X" product prompts.
 That call fails and costs nothing. Do not retry the same prompt. In a
 `visibility` run, report Meta AI as "no answer".
 
-One `visibility` run costs 38 credits (7 + 6 + 6 + 6 + 6 + 7).
+One `visibility` run costs 26 credits (5 + 4 + 4 + 4 + 4 + 5).
 
 ## Cost guardrails
 
@@ -87,8 +87,9 @@ One `visibility` run costs 38 credits (7 + 6 + 6 + 6 + 6 + 7).
 - Each result carries `credits.charged` and `credits.remaining`. Report both
   at the end of the answer.
 - Do not loop tool calls over a list of prompts. For more than 10 prompts, or
-  for a schedule, tell the user to use cloro's async API, which has no sync
-  surcharge: https://cloro.com/docs/guides/making-requests/async
+  for a schedule, tell the user to use cloro's async API. It has no 5-minute
+  wait and returns results by webhook:
+  https://cloro.com/docs/guides/making-requests/async
 - If a call returns an error about credits or the key, stop and show the
   message. Do not retry with other engines.
 

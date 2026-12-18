@@ -23,19 +23,19 @@ plans are on [cloro.com/pricing](https://cloro.com/pricing).
 
 | Engine | Credits per call |
 |---|---|
-| ChatGPT | 7 |
-| Gemini | 6 |
-| Google AI Mode | 6 |
-| Bing AI Mode | 6 |
-| Meta AI | 6 |
-| Google Search | 5 |
-| Google Search with AI Overview | 7 |
-| Bing Search | 5, or 7 with AI Overview |
+| ChatGPT | 5 |
+| Gemini | 4 |
+| Google AI Mode | 4 |
+| Bing AI Mode | 4 |
+| Meta AI | 4 |
+| Google Search | 3 |
+| Google Search with AI Overview | 5 |
+| Bing Search | 3, or 5 with AI Overview |
 | Country and state lists | 0 |
 
-These include cloro's 2-credit surcharge for a synchronous request. A US state
+A synchronous request costs the same as an async task. A US state
 adds 2 credits on ChatGPT, Gemini, Bing AI Mode and Meta AI. One
-`/seo-cloro visibility` run asks all six engines once: 38 credits. The skill shows the planned calls
+`/seo-cloro visibility` run asks all six engines once: 26 credits. The skill shows the planned calls
 and the credit total, and waits for you to confirm, before any request that
 needs more than 3 calls.
 
