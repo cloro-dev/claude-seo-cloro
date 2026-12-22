@@ -56,7 +56,7 @@ sync request.
 | Google Search | `scrape_google` | 3 |
 | Google Search with AI Overview | `scrape_google` with `include.aioverview: true` | 5 |
 | Bing Search | `scrape_bing` | 3, or 5 with AI Overview (`include.aioverview: true`) |
-| Google redirect link | `resolve_google_redirect` | 0.1 |
+| Google redirect link | `resolve_google_redirect` | 0 |
 | Country and state lists | `list_countries`, `list_states` | 0 |
 
 Add-ons cost more: a US `state` adds 2 on ChatGPT, Gemini, Bing AI Mode and Meta AI; each
